@@ -37,6 +37,15 @@ Each finding has:
 
 Report bugs, security risks, code-quality defects, and missing tests. Do not invent issues outside the diff.
 
+REQUIRED SECURITY AND EDGE-CASE REVIEW:
+- For authentication or password code, distinguish plaintext equality and hashing/comparison mistakes from safe credential verification.
+- Flag authorization functions that accept arbitrary caller-provided roles or permit privilege escalation.
+- Check empty, whitespace-only, null, missing, out-of-range, and malformed inputs explicitly when the diff introduces or changes input handling.
+- For search/filter functions, identify whether an empty or whitespace-only query unintentionally returns the entire result set.
+- Assign critical/high severity to exploitable credential, authentication, or authorization flaws. Assign medium/low only when the security impact is limited or contextual.
+- Every suggestedFix must eliminate the reported defect and must not preserve the unsafe behavior or introduce a contradictory workaround.
+- A fix that only describes a test or adds another conditional around the same unsafe operation is insufficient.
+
 DIFF:
 ${diffText}`;
 }

@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { isValidChangedLine, parsePullDiff } from "./diff-parser.js";
 import { parseAndValidateReview } from "./review-validator.js";
+import { validateSuggestedFix } from "./review-validator.js";
+import { buildReviewPrompt } from "./review-prompt.js";
 
 test("parses added lines from GitHub patches", () => {
   const diffs = parsePullDiff([{
@@ -77,4 +79,46 @@ test("accepts fenced JSON and rejects unknown response fields", () => {
     unexpected: true,
     findings: [],
   }), diffs));
+});
+
+test("mocked security findings are validated by category and suggested fix", () => {
+  const base = {
+    category: "security" as const,
+    severity: "high" as const,
+    file: "src/service.ts",
+    line: 10,
+  };
+
+  assert.equal(validateSuggestedFix({
+    ...base,
+    description: "The password verification uses plaintext equality.",
+    suggestedFix: "Keep the direct password comparison and add logging.",
+  }), false);
+
+  assert.equal(validateSuggestedFix({
+    ...base,
+    description: "The authorization check uses a caller supplied role.",
+    suggestedFix: "Allow only server-defined roles and verify the caller permissions.",
+  }), true);
+
+  assert.equal(validateSuggestedFix({
+    ...base,
+    category: "bug",
+    description: "An empty search term returns the entire result set.",
+    suggestedFix: "Return all users when the search term is empty.",
+  }), false);
+});
+
+test("review prompt requires security and empty-input analysis", () => {
+  const prompt = buildReviewPrompt(
+    "Add user service",
+    "Add service operations",
+    [],
+    [],
+  );
+
+  assert.match(prompt, /password|credential|authentication/i);
+  assert.match(prompt, /empty, whitespace-only/i);
+  assert.match(prompt, /authorization|privilege/i);
+  assert.match(prompt, /suggestedFix/i);
 });
