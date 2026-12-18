@@ -122,3 +122,40 @@ test("review prompt requires security and empty-input analysis", () => {
   assert.match(prompt, /authorization|privilege/i);
   assert.match(prompt, /suggestedFix/i);
 });
+
+test("mocked plaintext password finding is valid when it is on a changed line", () => {
+  const diffs = parsePullDiff([{
+    filename: "src/auth.ts",
+    status: "modified",
+    patch: "@@ -20,2 +20,3 @@\n export function verifyPassword(password: string, storedHash: string): boolean {\n+  return password === storedHash;\n }",
+  }]);
+
+  const review = parseAndValidateReview(JSON.stringify({
+    summary: "The password verification implementation is insecure.",
+    findings: [{
+      category: "security",
+      severity: "critical",
+      file: "src/auth.ts",
+      line: 21,
+      description: "The function verifies passwords using direct plaintext string equality.",
+      suggestedFix: "Store a password hash and verify the input with a constant-time password-hashing library such as Argon2, bcrypt, or scrypt.",
+    }],
+  }), diffs);
+
+  assert.equal(review.findings.length, 1);
+  assert.equal(review.findings[0]?.severity, "critical");
+  assert.equal(validateSuggestedFix(review.findings[0]!), true);
+});
+
+test("mocked plaintext password fix must not preserve direct comparison", () => {
+  const finding = {
+    category: "security" as const,
+    severity: "high" as const,
+    file: "src/auth.ts",
+    line: 21,
+    description: "The password check uses direct plaintext string equality.",
+    suggestedFix: "Keep the password === storedHash comparison and improve logging.",
+  };
+
+  assert.equal(validateSuggestedFix(finding), false);
+});

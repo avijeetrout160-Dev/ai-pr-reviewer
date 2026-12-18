@@ -22,6 +22,14 @@ export function validateSuggestedFix(finding: Finding): boolean {
   }
 
   if (
+    finding.category === "security" &&
+    /password|credential|authentication/.test(description) &&
+    finding.severity === "low"
+  ) {
+    return false;
+  }
+
+  if (
     /authorization|privilege|role/.test(description) &&
     /(accept any role|any caller supplied role|allow all roles)/.test(fix)
   ) {
