@@ -422,7 +422,7 @@ export default function IntelligentAgentPanel() {
           rows={4}
           required
           disabled={loading || actionLoading}
-          className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950"
+          className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-slate-100 caret-indigo-400 placeholder:text-slate-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 disabled:opacity-60"
         />
 
         <button
