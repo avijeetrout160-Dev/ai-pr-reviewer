@@ -1,0 +1,8 @@
+{
+  "rules": [
+    "Prefer explicit input validation and fail closed.",
+    "Do not expose secrets or credentials in responses.",
+    "Require focused tests for behavior changes.",
+    "Do not approve or merge pull requests automatically."
+  ]
+}
