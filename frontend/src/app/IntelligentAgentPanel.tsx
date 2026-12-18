@@ -395,7 +395,7 @@ export default function IntelligentAgentPanel() {
       : [];
 
   return (
-    <section className="mx-auto w-full max-w-5xl space-y-6 rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+    <section className="w-full space-y-6 rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5 text-slate-100 shadow-xl shadow-slate-950/20 sm:p-6">
       <header>
         <h2 className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
           Intelligent Agent

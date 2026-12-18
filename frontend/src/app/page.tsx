@@ -774,55 +774,56 @@ export default function Home() {
     codeProposal?.changes[selectedFileIndex];
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white">      <div className="flex min-h-screen">
+    <main className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="flex min-h-screen">
         {/* Sidebar */}
-        <aside className="hidden w-64 shrink-0 border-r border-slate-800 bg-slate-900 p-6 md:block">
-          <h1 className="text-xl font-bold text-blue-400">
-            DevTask AI
-          </h1>
+        <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 shrink-0 border-r border-slate-800/80 bg-slate-950 px-5 py-6 lg:block">
+          <div className="flex items-center gap-3">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold shadow-lg shadow-blue-950/40">DA</div>
+            <div>
+              <h1 className="text-lg font-bold text-white">DevTask AI</h1>
+              <p className="text-[11px] text-slate-500">AI Development Assistant</p>
+            </div>
+          </div>
 
-          <p className="mt-2 text-xs text-slate-400">
-            AI Development Assistant
-          </p>
-
-          <nav className="mt-10 space-y-3 text-sm">
+          <nav className="mt-8 space-y-1 text-sm">
             <a
               href="#dashboard"
-              className="block rounded-lg bg-blue-600 p-3"
+              className="flex items-center rounded-lg bg-blue-600 px-3 py-2.5 font-medium text-white shadow-lg shadow-blue-950/30"
             >
               Dashboard
             </a>
 
             <a
               href="#ticket-management"
-              className="block rounded-lg p-3 text-slate-400 hover:bg-slate-800"
+              className="block rounded-lg px-3 py-2.5 text-slate-400 hover:bg-slate-900 hover:text-slate-100"
             >
               Ticket Management
             </a>
 
             <a
               href="#coding-agent"
-              className="block rounded-lg p-3 text-slate-400 hover:bg-slate-800"
+              className="block rounded-lg px-3 py-2.5 text-slate-400 hover:bg-slate-900 hover:text-slate-100"
             >
               AI Coding Agent
             </a>
 
             <a
               href="#agent-activity"
-              className="block rounded-lg p-3 text-slate-400 hover:bg-slate-800"
+              className="block rounded-lg px-3 py-2.5 text-slate-400 hover:bg-slate-900 hover:text-slate-100"
             >
               Agent Activity
             </a>
 
             <a
               href="#validation-self-correction"
-              className="block rounded-lg p-3 text-slate-400 hover:bg-slate-800"
+              className="block rounded-lg px-3 py-2.5 text-slate-400 hover:bg-slate-900 hover:text-slate-100"
             >
               Validation & Self-Correction
             </a>
           </nav>
 
-          <div className="mt-16 rounded-lg border border-slate-700 p-4">
+          <div className="absolute bottom-6 left-5 right-5 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
             <p className="text-sm font-semibold">
               System Status
             </p>
@@ -844,23 +845,29 @@ export default function Home() {
         {/* Main Dashboard */}
         <section
           id="dashboard"
-          className="min-w-0 flex-1 p-6 md:p-10"
+          className="min-w-0 flex-1 px-5 pb-16 pt-6 sm:px-8 lg:ml-60 lg:px-10 lg:py-8"
         >
-          <header className="mb-10">
+          <div className="sticky top-0 z-10 border-b border-slate-800/70 bg-slate-950/95 px-5 py-3 backdrop-blur lg:hidden">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-white">DevTask AI</span>
+              <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300">Online</span>
+            </div>
+          </div>
+          <header className="mb-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-blue-400">
                 DEVELOPER WORKSPACE
               </p>
-              <span className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300 border border-slate-700">
+              <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-300">
                 Read-only inspection
               </span>
             </div>
 
-            <h2 className="mt-2 text-3xl font-bold">
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               AI Development Task Assistant
             </h2>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-2 text-sm text-slate-400 sm:text-base">
               Understand projects. Analyse requirements.
               Accelerate development.
             </p>
