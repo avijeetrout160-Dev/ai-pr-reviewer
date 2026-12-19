@@ -5,7 +5,7 @@ import { GoogleGenAI } from "@google/genai";
 const MODEL = "gemini-3.8-flash";
 const MAX_RETRIES = 3;
 const INITIAL_RETRY_DELAY_MS = 1000;
-const DEFAULT_TIMEOUT_MS = 30_000;
+const DEFAULT_TIMEOUT_MS = 90_000;
 
 const RETRYABLE_STATUS_CODES = [429, 500, 502, 503, 504];
 
@@ -22,11 +22,16 @@ export function isTimeoutError(error: unknown): boolean {
   return false;
 }
 
+export function formatGeminiTimeout(timeoutMs: number): string {
+  const seconds = timeoutMs / 1000;
+  return `Gemini request timed out after ${Number.isInteger(seconds) ? seconds : seconds.toFixed(3)} seconds.`;
+}
+
 export async function withTimeout<T>(operation: Promise<T>, timeoutMs: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(() => {
-      const error = new Error(`Gemini request timed out after ${timeoutMs}ms.`);
+      const error = new Error(formatGeminiTimeout(timeoutMs));
       error.name = "TimeoutError";
       reject(error);
     }, timeoutMs);
@@ -140,6 +145,9 @@ export async function generateAIResponseWithGenerator(
     } catch (error) {
       const status = getHttpStatus(error);
       const timedOut = controller.signal.aborted || isTimeoutError(error);
+      if (timedOut) {
+        throw new Error(formatGeminiTimeout(timeoutMs));
+      }
 
       const retryable =
         !timedOut &&

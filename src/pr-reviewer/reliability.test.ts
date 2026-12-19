@@ -7,6 +7,7 @@ import { parsePullDiff } from "./diff-parser.js";
 import { parseAndValidateReview, partitionFindings } from "./review-validator.js";
 import {
   generateAIResponseWithGenerator,
+  formatGeminiTimeout,
   getHttpStatus,
   isTimeoutError,
   withTimeout,
@@ -79,9 +80,16 @@ test("invalid suggested fix is rejected even with an invalid line", () => {
 test("Gemini timeout helper rejects without fabricating a response", async () => {
   await assert.rejects(
     withTimeout(new Promise(() => {}), 5),
-    /timed out/,
+    /timed out after 0\.005 seconds/,
   );
   assert.equal(isTimeoutError(new Error("Gemini request timed out after 30ms")), true);
+});
+
+test("Gemini default timeout format is 90 seconds", () => {
+  assert.equal(
+    formatGeminiTimeout(90_000),
+    "Gemini request timed out after 90 seconds.",
+  );
 });
 
 test("Gemini API status extraction identifies transient and permanent failures", () => {
@@ -123,7 +131,7 @@ test("Gemini timeout is not retried", async () => {
         });
       },
     ),
-    /timed out|aborted/i,
+    /Gemini request timed out after 0\.005 seconds/,
   );
   assert.equal(attempts, 1);
 });
