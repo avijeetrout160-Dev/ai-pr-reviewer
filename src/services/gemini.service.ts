@@ -5,7 +5,7 @@ import { GoogleGenAI } from "@google/genai";
 const MODEL = "gemini-3.8-flash";
 const MAX_RETRIES = 3;
 const INITIAL_RETRY_DELAY_MS = 1000;
-const DEFAULT_TIMEOUT_MS = 90_000;
+const DEFAULT_TIMEOUT_MS = 180_000;
 
 const RETRYABLE_STATUS_CODES = [429, 500, 502, 503, 504];
 

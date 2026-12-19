@@ -85,10 +85,10 @@ test("Gemini timeout helper rejects without fabricating a response", async () =>
   assert.equal(isTimeoutError(new Error("Gemini request timed out after 30ms")), true);
 });
 
-test("Gemini default timeout format is 90 seconds", () => {
+test("Gemini default timeout format is 180 seconds", () => {
   assert.equal(
-    formatGeminiTimeout(90_000),
-    "Gemini request timed out after 90 seconds.",
+    formatGeminiTimeout(180_000),
+    "Gemini request timed out after 180 seconds.",
   );
 });
 
