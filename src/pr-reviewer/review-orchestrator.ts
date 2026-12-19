@@ -3,7 +3,17 @@ import { parsePullDiff } from "./diff-parser.js";
 import { GitHubService, type PullRequestMetadata } from "./github-service.js";
 import { buildReviewPrompt } from "./review-prompt.js";
 import { formatInlineComment, formatReviewBody } from "./review-formatter.js";
-import { parseAndValidateReview } from "./review-validator.js";
+import { parseAndValidateReview, partitionFindings } from "./review-validator.js";
+
+export function shouldSkipDuplicateReview(
+  reviews: Array<{ body?: string | null }>,
+  headSha: string,
+): boolean {
+  const marker = `<!-- kombee-pr-review:${headSha}`;
+  return reviews.some((review) =>
+    typeof review.body === "string" && review.body.includes(marker),
+  );
+}
 
 export async function runPullRequestReview(
   github: GitHubService,
@@ -16,22 +26,19 @@ export async function runPullRequestReview(
     responseMimeType: "application/json",
   });
   const review = parseAndValidateReview(aiText, diffs);
+  const partitioned = partitionFindings(review, diffs);
 
   const existingReviews = await github.listReviews(
     metadata.owner,
     metadata.repo,
     metadata.number,
   );
-  const marker = `<!-- kombee-pr-review:${metadata.headSha}`;
-  const alreadyReviewed = existingReviews.some((review) =>
-    typeof review.body === "string" && review.body.includes(marker),
-  );
+  const alreadyReviewed = shouldSkipDuplicateReview(existingReviews, metadata.headSha);
   if (alreadyReviewed) {
     return { findingCount: review.findings.length, skippedDuplicate: true };
   }
 
-  const inlineComments = review.findings
-    .filter((finding) => finding.line !== null)
+  const inlineComments = partitioned.inlineFindings
     .map((finding) => ({
       path: finding.file,
       line: finding.line as number,
@@ -43,7 +50,7 @@ export async function runPullRequestReview(
     metadata.repo,
     metadata.number,
     metadata.headSha,
-    formatReviewBody(review, metadata.headSha),
+    formatReviewBody(partitioned.review, metadata.headSha),
     inlineComments,
   );
 
