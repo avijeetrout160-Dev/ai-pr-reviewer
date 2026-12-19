@@ -75,11 +75,24 @@ It skips pull requests originating from forks, preventing base-repository secret
 
 ## Demonstration flow
 
-1. Create `master` with the base sample project.
-2. Create `feature/kombee-pr-review-demo`.
+1. Create `main` with the base sample project.
+2. Create `feature/user-service`.
 3. Add realistic changes, including insecure or invalid behavior and missing test coverage.
 4. Push both branches and open a pull request into `master`.
 5. Add `GEMINI_API_KEY` in GitHub Actions secrets.
-6. Verify the automated review comment and inline findings on the PR.
+6. Open [PR #1](https://github.com/avijeetrout160-Dev/ai-pr-reviewer/pull/1) if using this demonstration repository.
+7. Verify the automated review comment and inline findings on the PR.
 
 The tool uses comment mode and never approves or merges pull requests.
+
+## Example review output
+
+```text
+## Kombee AI PR Review
+
+The change introduces input-validation and search edge-case issues.
+
+- MEDIUM — bug — sample-project/src/user-service.ts:38
+  An empty search term returns the entire result set.
+  Suggested fix: Trim the query and return an empty array for blank input.
+```

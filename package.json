@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "tsx --test src/**/*.test.ts",
+    "test": "tsx --test src/**/*.test.ts sample-project/**/*.test.ts",
     "typecheck": "tsc --noEmit",
     "pr-review": "tsx src/pr-reviewer/cli.ts"
   },

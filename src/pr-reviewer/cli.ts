@@ -33,7 +33,10 @@ async function main(): Promise<void> {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
 
-  const github = new GitHubService(new Octokit({ auth: token }));
+  const github = new GitHubService(new Octokit({
+    auth: token,
+    request: { timeout: 30_000 },
+  }));
   const metadata = await github.getPullRequest(owner, repo, number);
   const result = await runPullRequestReview(github, metadata, rules);
   console.log(JSON.stringify({ pr: number, ...result }));
