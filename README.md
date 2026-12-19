@@ -78,7 +78,7 @@ It skips pull requests originating from forks, preventing base-repository secret
 1. Create `main` with the base sample project.
 2. Create `feature/user-service`.
 3. Add realistic changes, including insecure or invalid behavior and missing test coverage.
-4. Push both branches and open a pull request into `master`.
+4. Push both branches and open a pull request into `main`.
 5. Add `GEMINI_API_KEY` in GitHub Actions secrets.
 6. Open [PR #1](https://github.com/avijeetrout160-Dev/ai-pr-reviewer/pull/1) if using this demonstration repository.
 7. Verify the automated review comment and inline findings on the PR.
